@@ -11,6 +11,8 @@ public class Speen : MonoBehaviour
 
     public GameObject axisObj;
 
+    public float compressionFactor = 1.0f;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -20,10 +22,12 @@ public class Speen : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float rotAngle = speed * Time.deltaTime;
+        float rotAngle = speed * Time.deltaTime * compressionFactor;
         currentAngle += Mathf.RoundToInt( rotAngle);
 
-        Vector3 lookAt = Quaternion.AngleAxis(currentAngle, axisObj.transform.up) * axisObj.transform.forward;
+        float effectiveAngle = currentAngle / compressionFactor;
+
+        Vector3 lookAt = Quaternion.AngleAxis(effectiveAngle, axisObj.transform.up) * axisObj.transform.forward;
 
         //Debug.Log("lookAt: " + lookAt);
 
